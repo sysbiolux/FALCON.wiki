@@ -9,8 +9,7 @@
 ***
 # Example Applications
 
-# Example applications
-
+## Toy model 
 
 ***
 
