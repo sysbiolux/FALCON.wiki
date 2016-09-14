@@ -1,5 +1,6 @@
 We provide a simple example that we use to test the basic functions of the FALCON pipeline. It only contains six nodes: four inputs (A, B, C and N) and two outputs (M and T). The relationships between the nodes are shown in the following diagram:
 
+[[images/toy_model.png]]
 
 Despite its simplicity, this small network presents the main characteristics of the types of interaction network FALCON is able to contextualize: two activating interactions with additive effect with an inhibitive interaction and a logical (AND) operator/gate.  
 
