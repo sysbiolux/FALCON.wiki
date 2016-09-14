@@ -1,5 +1,0 @@
-Example applications
-
-***
-
-Toy example
