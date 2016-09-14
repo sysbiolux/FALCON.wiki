@@ -10,3 +10,41 @@ Summarisation of optimisation results: a summary of the optimisation results can
 ### 3.	Resampling
 
 The calculation of the optimal costs in the FALCON pipeline (via SSE) only considers the average value for each experimental point. The function “FalconResample” allows to take experimental variations into consideration. The resampling analysis starts from the resampling of artificial datasets based on the mean and S.D. of the data which are assumed to be normally distributed. The number of new datasets sampled and the number of optimisation rounds can be defined on the variables “New_Data_Sampling” and “optRound_Sampling”, respectively. Then, multiple rounds of optimisation are performed against the artificial datasets and the distribution of the optimised parameters is analysed. The users can also choose an arbitrary cut-off of coefficient of determination (CV), to determine if the obtained optimised parameter values are robust against the variations within the experimental observations.
+
+[[images/Resampling.png]]  
+
+The resampled parameter values based on the mean and the standard deviation. 
+The figures correspond to the new artificial datasets created based on the experimental data.
+
+## 4.	Sensitivity/Identifiability Analysis
+To assess whether the optimised parameters are identifiable or not, we offer a local parameter sensitivity analysis (LPSA) pipeline within the function “FalconLPSA”. 
+The analysis consists in the evaluation of the model under a set of parametrisations in which each parameter is perturbed over the range of possible values while the other ones are free. 
+A plot is then generated to show the fitness landscape of the model along the dimension of each of the parameters. 
+A flat curve indicates that the parameter is not identifiable. 
+To speed up calculations, we focus the analysis around the optimal values and first perform the resampling analysis as described in (3.) to define a cut-off value which determines when the fit is significantly worse than the optimal model.
+
+[[images/LPSA.png]]
+
+The figure displays the different parameters of the model. 
+From the optimal parameter set (blue star), each parameter is perturbed in the direction of the upper and lower bound. 
+The perturbed parameter value is fixed and all the other parameters are re-optimized. 
+The red line corresponds to the cut-off calculated by the resampling.
+ 
+## 5.	Knock-Out (KO) Analysis
+Biological networks derived from prior knowledge, literature, or databases, are likely to contain both essential and non-essential interactions which could explain the experimental data, depending on the cellular context. 
+To evaluate if a certain interaction is essential in the context of the study, the users can apply the function “FalconKO” in order to re-optimize the model with the respective interaction removed.
+In the KO analysis, the function first creates a set of model variants in which one interaction has been removed. 
+Then, the optimisation is performed to get a new optimal cost. 
+In order to obtain a robust estimate which has a good balance between the fitting cost and the degree of freedom (i.e. number of parameters), we use the Akaike Information Criteria (AIC) (cite:Akaike1974, cite:Burnham2001) as the indicator for the assessment. 
+The interaction is defined as essential in the KO study if the AIC value of the model variant with a knocked-out interaction has higher AIC value than the optimal model while the interaction is defined as non-essential otherwise.
+
+[[images/KO.png]]
+
+The figure displays the obtained results for the knock-out analysis. 
+The AIC for the reference model is colored in blue. Parameters having an effect on the model optimization after removal are displayed in black. 
+Parameters having no effect on the model optimization after removal are displayed in green (not shown here).
+ 
+## 6.	Model prediction
+If the experimental data is partitioned into training and validation datasets, the script “FalconValidation” can be used to test the performance of the trained model. 
+The model is evaluated against the new conditions and the predictions of the model can then be visualised in a plot against the validation datasets whether the predicted state values match the validation dataset within its error range.
+
