@@ -25,6 +25,9 @@ In case you encounter any problems while running the FALCON pipeline on earlier 
 ***
 
 # Running the Falcon pipeline
+* [Input files](https://github.com/sysbiolux/FALCON/wiki/Input-files)
+* [Falcon functions](https://github.com/sysbiolux/FALCON/wiki/The-FALCON-functions)
+* [Running Falcon](https://github.com/sysbiolux/FALCON/wiki/Running-FALCON)
 
 ***
 
