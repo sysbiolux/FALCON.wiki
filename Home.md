@@ -10,9 +10,9 @@
 # Example Applications
 
 * Toy model 
-* PDGF model
-* CNO model
-* Apoptosis model
+* PDGF (Trairatphisan,P. et al. (2016))
+* MAPK (Saez-Rodriguez,J. et al. (2009))
+* Apoptosis model (Schlatter,R. et al. (2009))
 
 ***
 
