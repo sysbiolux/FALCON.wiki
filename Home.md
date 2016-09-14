@@ -34,9 +34,9 @@ In case you encounter any problems while running the FALCON pipeline on earlier 
 # Troubleshooting
 The FALCON pipeline was rigorously tested before its release into the modelling community. Nevertheless, users might still encounter a few issues in the FALCON pipeline and we provide some potential solutions in this section.
 
-* [The FALCON scripts and examples are not added to the path](https://github.com/sysbiolux/FALCON/wiki/Input-files)
-* [The FALCON pipeline does not accept certain logical gate combinations](https://github.com/sysbiolux/FALCON/wiki/The-FALCON-functions)
-* [The FALCON pipeline crashed during the analytical process](https://github.com/sysbiolux/FALCON/wiki/Running-FALCON)
+* [The FALCON scripts and examples are not added to the path](https://github.com/sysbiolux/FALCON/wiki/The-FALCON-scripts-and-examples-are-not-added-to-the-path)
+* [The FALCON pipeline does not accept certain logical gate combinations](https://github.com/sysbiolux/FALCON/wiki/The-FALCON-pipeline-does-not-accept-certain-logical-gate-combinations)
+* [The FALCON pipeline crashed during the analytical process](https://github.com/sysbiolux/FALCON/wiki/The-FALCON-pipeline-crashed-during-the-analytical-process)
 
 ***
 
