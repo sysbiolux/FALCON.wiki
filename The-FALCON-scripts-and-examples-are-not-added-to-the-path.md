@@ -1,0 +1,1 @@
+a.	The FALCON scripts and examples are not added to the path
