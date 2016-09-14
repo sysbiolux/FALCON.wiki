@@ -10,12 +10,8 @@
 
 ***
 
-### Installation and requirements
-
-
-***
-
 ### Running the Falcon pipeline
+
 
 ***
 
