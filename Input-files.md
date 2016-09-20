@@ -8,6 +8,17 @@ In the Excel format, users can define the descriptions of each network interacti
 
 It is possible to specify Boolean functions that comprise more than two inputs as these will be automatically expanded to their simple form by the toolbox.   
 
+Model definition of the Toy example containing AND gates (A) in Excel format:
+
+| Input | Reaction | Output | parameter | gate | parameter setting |
+| :---- |:--------:|:------:|:---------:|:----:|:-----------------:|
+| A     | ->       | M      | k1        | N    | H                 |
+| B     | ->       | M      | k2        | N    | L                 |
+| C     | -|       | M      | ki        | N    | D                 |
+| M     | ->       | T      | kA        | A    | D                 |
+| N     | ->       | T      | kA        | A    | D                 | 
+
+
 ## 2. Data description
 
 In the text format (see Toy example), the data file is organised into 3 tab-separated columns. The first column defines the experimental conditions i.e. the combinations of inputs into the system. Each of the input and their associated state value (from 0 to 1) are separated by a comma (,) and the assignment of the following input is also separated by a comma (,) in the first column. Then, users can define the experimental readouts/data of the output nodes in the second column with the same format as the input(s). If there exist the variation indicator of the data e.g. standard deviations (S.D.), the users can also define them in the third column with the same format as the previous columns. Note that the third column can be omitted if the variance of the data is not known e.g. in a single replicate experiment.  
@@ -15,3 +26,37 @@ In the text format (see Toy example), the data file is organised into 3 tab-sepa
 In the Excel format, there exist 3 datasheets: ‘input’, ‘output’, and ‘error’. Users can alternatively define the name of the inputs on the first row, then define the values of the input(s) for each experimental condition in the successive rows within the ‘input’ datasheet. The same data assignment format applies also for the ‘output’ and ‘error’ datasheets where users can define the name of the outputs in the first row with their associate values in the successive rows.  
 
 Note: in case there exist missing data points on the data table, they need to be filled by “NaN” (Not-a-Number) so that these data points will not be taken into the calculation of the fitting cost and they will not be displayed on the plots.  
+
+a.	Input (sheet1)
+
+| A | B | C | N |
+|:-:|:-:|:-:|:-:|
+| 0 | 0 | 0 | 0 | 
+| 1 | 0 | 0 | 0 | 
+| 1 | 1 | 0 | 0 | 
+| 1 | 1 | 1 | 0 | 
+| 1 | 1 | 1 | 1 | 
+
+
+b.	Output (sheet2)
+
+| M | T |
+|:-:|:-:|
+| 0 | 0 |
+| 0.6 | 0 |
+| 1 | 0 |
+| 0.5 | 0.5 |
+| 0.5 | 0.5 |
+
+c.	Error (sheet3)
+
+| M | T |
+|:-:|:-:|
+| 0.05 | 0.05 |
+| 0.05 | 0.05 |
+| 0.05 | 0.05 |
+| 0.05 | 0.05 |
+| 0.05 | 0.05 |
+
+
+
