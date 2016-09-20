@@ -14,7 +14,7 @@ Model definition of the Toy example containing AND gates (A) in Excel format:
 | :---- |:--------:|:------:|:---------:|:----:|:-----------------:|
 | A     | ->       | M      | k1        | N    | H                 |
 | B     | ->       | M      | k2        | N    | L                 |
-| C     | -|       | M      | ki        | N    | D                 |
+| C     | -\|      | M      | ki        | N    | D                 |
 | M     | ->       | T      | kA        | A    | D                 |
 | N     | ->       | T      | kA        | A    | D                 | 
 
