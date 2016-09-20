@@ -51,4 +51,3 @@ The FALCON pipeline was rigorously tested before its release into the modelling 
 [Link](http://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0156223  )
 * Trairatphisan,P. et al. (2014) optPBN: an optimisation toolbox for probabilistic Boolean networks. PLoS One, 9, e98001.
 [Link]( http://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0098001)
- 
