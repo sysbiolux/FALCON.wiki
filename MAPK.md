@@ -17,5 +17,5 @@ The model contains 25 experimental conditions with 8 inputs and 7 outputs.
 |Optimisation time | 1.4 seconds |
 
 The input files for this study are provided as Excel (.xlsx) files. 
-Model fitting should be completed in less than a minute on a standard desktop computer. 
+Model fitting should be completed in a few seconds on a standard desktop computer. 
 In our hands, the optimal fitting cost is 6.3025.
