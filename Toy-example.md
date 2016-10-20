@@ -24,6 +24,6 @@ Users are encouraged to open the text file corresponding to this example (Falcon
 | Inputs |	4 |
 | Outputs |	2 |
 | Experimental conditions |	5 |
-|Optimisation time | < 1second |
+|Optimisation time | 0.13 second |
 
 The input files for this study are provided as Text (.txt) files. Fitting this network should be very fast on most computers (<1 second). The theoretical optimal fitting cost is 0.
