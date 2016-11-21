@@ -15,7 +15,7 @@
 * [Input files](Input-files)
 * [Falcon functions](The-FALCON-functions)  
 ## 1. [Model Definition](The-FALCON-functions#1---model-definition)  
-## 2. [Objective function and optimisation](The-FALCON-functions#2---objective-function-and-optimisation)
+## 2. [Objective function and optimisation](The-FALCON-functions#2---objective-function-and-optimisation)  
 ## 3. [Resampling](The-FALCON-functions#3--resampling)  
 ## 4. [Sensitivity analysis](The-FALCON-functions#4---sensitivityidentifiability-analysis)  
 ## 5. [Knock-out analysis](The-FALCON-functions#5---knock-out-ko-analysis)  
