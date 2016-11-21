@@ -14,6 +14,7 @@
 
 * [Input files](Input-files)
 * [Falcon functions](The-FALCON-functions)
+1. [Resampling](The-FALCON-functions#3--resampling)
 * [Running Falcon](Running-FALCON)
 
 
