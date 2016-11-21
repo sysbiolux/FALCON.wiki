@@ -13,8 +13,9 @@
 ### Running the Falcon pipeline
 
 * [Input files](Input-files)
-* [Falcon functions](The-FALCON-functions)
-1. [Resampling](The-FALCON-functions#3--resampling)
+* [Falcon functions](The-FALCON-functions)  
+## 1. [Resampling](The-FALCON-functions#3--resampling)  
+## 2. [Sensitivity analysis](The-FALCON-functions#4---sensitivityidentifiability-analysis)
 * [Running Falcon](Running-FALCON)
 
 
