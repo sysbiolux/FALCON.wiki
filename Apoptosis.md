@@ -17,7 +17,7 @@ The model contains 6 experimental conditions with 11 inputs and 4 outputs.
 | Inputs |	11 |
 | Outputs |	4 |
 | Experimental conditions |	6 |
-|Optimisation time | 110 seconds |
+|Optimisation time | 76 seconds |
 
 The input files for this study are provided as Excel (.xlsx) files. 
 Model fitting should be completed in a few minutes on a standard desktop computer. 
