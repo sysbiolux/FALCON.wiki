@@ -23,8 +23,11 @@
 ## 7. [Differential regulation](The-FALCON-functions#7---differential-regulation)
 * [Running Falcon](Running-FALCON)
 
-
 ***
+
+### Variables explained
+* [All Variables](Variables)
+*** 
 
 ### Troubleshooting
 
