@@ -27,6 +27,7 @@
 
 ### Variables explained
 * [All Variables](Variables)
+
 *** 
 
 ### Troubleshooting
