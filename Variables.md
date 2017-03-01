@@ -81,7 +81,10 @@ Model & Optimization results (stored in Matlab workspace)
 | estim.LB| List of lower bounds for parameters|
 | estim.UB| List of upper bounds for parameters|
 | estim.kInd| Indices of parameters|
-| estim.IdxInAct/estim.IdxOutAct/estim.IdxInInh/estim.IdxOutInh| Extracted vectors for Input/Output for activating/inhibiting reactions|
+| estim.IdxInAct| Extracted vectors for Input for activating reactions|
+| estim.IdxOutAct| Extracted vectors for Output for activating reactions|
+| estim.IdxInInh| Extracted vectors for Input for inhibiting reactions|
+| estim.IdxOutInh| Extracted vectors for Output for inhibiting reactions|
 | estim.BoolMax| Number of total Boolean gate(s) in the model|
 | estim.BoolIdx|  Number of Boolean indices|
 | estim.BoolOuts|  Indices of Boolean output node|
