@@ -1,6 +1,6 @@
-===================================================
-Model set-up (see annotations in the driver script)
-===================================================
+
+# Model set-up (see annotations in the driver script)
+
 
 ## Select pre-defined model
 
@@ -50,9 +50,9 @@ Model set-up (see annotations in the driver script)
 | KO_Analysis| Parameter knock-out analysis| 
 | KONodes_Analysis| Node knock-out analysis| 
 
-=========================================================
-Model & Optimisation results (stored in Matlab workspace)
-=========================================================
+
+# Model & Optimisation results (stored in Matlab workspace)
+
 
 ## Model information and inputs
 
@@ -134,7 +134,7 @@ Model & Optimisation results (stored in Matlab workspace)
 
 | Variable| Explanation |  
 | :-------: |:-:|
-| estim.Results.LPSA.ParamNames         | List all parameter names| 
+| estim.Results.LPSA.ParamNames         | List of all parameter names| 
 | estim.Results.LPSA.Identifiability         | Vector determining whether each parameter is identifiable| 
 | estim.Results.LPSA.LPSA_Increments         | The number of parameter interval to estimate identifiability| 
 | estim.Results.LPSA.p_SA         | The list of parameters to perturb| 
