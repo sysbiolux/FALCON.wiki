@@ -1,4 +1,4 @@
-Two input files are needed to create an optimization problem in FALCON. One describes the network structure and the other describes the experimental conditions and their associated experimental data. Both files can either be in the Excel format (.xls or .xlsx) or in the text format (.txt).
+Two input files, or series of files, are needed to create an optimization problem in FALCON. One describes the network structure and the other describes the experimental conditions and their associated experimental data. Both can either be in the Excel format (.xls or .xlsx) or in the text format (.txt). Networks can be described in .sif format (Simple Interaction File, used by CytoScape and others), while data files can be of in .csv format, in which case we need 3 different files for the inputs, outputs, and errors on outputs measurements.
 
 ## 1. Model description
 
@@ -18,6 +18,8 @@ Model definition of the Toy example containing AND gates (A) in Excel format:
 | M     | ->       | T      | kA        | A    | D                 |
 | N     | ->       | T      | kA        | A    | D                 | 
 
+
+In the .sif format, the name of the parameter will be generated automatically from the name of the input and output, while all interactions will be considered additive (no Boolean gate) and no High-Low constrains will be considered.
 
 ## 2. Data description
 
@@ -57,6 +59,8 @@ c.	Error (sheet3)
 | 0.05 | 0.05 |
 | 0.05 | 0.05 |
 | 0.05 | 0.05 |
+
+The .csv format follows the .xls format, and the different sheets (inputs, outputs, errors) should be in three different .csv files. In this case the variable *MeasFile* should be a cell of three strings with each string the name of the input, output, error file, in that order.
 
 
 
