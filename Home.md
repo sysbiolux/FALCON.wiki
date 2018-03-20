@@ -1,5 +1,5 @@
 **Contact info**: thomas.sauter@uni.lu or sebastien.delandtsheer@uni.lu  
-**Please cite** : De Landtsheer et al., XXX  
+**Please cite** : De Landtsheer _et al._, FALCON: A Toolbox for the Fast Contextualisation of Logical Networks  (2017), Bioinformatics
 **Copyright**: This software is freely available for non-commercial users under the GPLv3 license  
 
 # FALCON
