@@ -21,9 +21,9 @@
 5. [Knock-out analysis](The-FALCON-functions#5---knock-out-ko-analysis)  
 6. [Model Prediction](The-FALCON-functions#6---model-prediction)  
 7. [Differential regulation](The-FALCON-functions#7---differential-regulation)
-8. [Regularization](The-FALCON-functions#8---Regularization)
-* [Running Falcon](Running-FALCON)
 
+* [Running Falcon](Running-FALCON)
+* [Regularization](Regularization-FALCON)
 ***
 
 ### Variables explained
