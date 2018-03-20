@@ -25,7 +25,7 @@ This penalizes the sum of cumulative differences across contexts, when the conte
 
 ### LDrugs (global model) 
 
-Combines L1/2 with LGroups. Not well tested.
+Combines L1/2 with LGroups.
 
 ### LTriple (global model)
 
