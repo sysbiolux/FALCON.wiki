@@ -122,8 +122,5 @@ The difference of 'efficiency' of the two strategies can be examined by plotting
 
 ![](https://github.com/sysbiolux/FALCON/blob/gh-pages/images/15.jpg)
 
-
-
-
-
+In this graph, the diagonal line represents the lack of effect of the adaptation of the network on the fitting of the dataset. In the bottom-left the model with the lowest BIC (in this case the base model). Distance from the bottom-left corner indicates loss of fitness of the system, however molecules far from the line are able to adapt the weights of the network in order to maintain functionality in the tested experimental conditions. In this example, knock-out of STAT5 or MEK results in a drastic loss of fitness, which is not recoverable. By contrast, knock-out of PLCg also results in an immediate loss of fitness, but this loss is recovered when the network is re-optimized.
 
