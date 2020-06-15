@@ -84,30 +84,44 @@ Another way to obtain the same information is by systematically optimizing the n
  
 `estim = FalconLPSA(estim)`
 
+![](https://github.com/sysbiolux/FALCON/blob/gh-pages/images/9.jpg)
+![](https://github.com/sysbiolux/FALCON/blob/gh-pages/images/10.jpg)
+![](https://github.com/sysbiolux/FALCON/blob/gh-pages/images/11.jpg)
+
+
 The function outputs the plots of the minimal value of the objective function for each parameter along a series of fixed values, as well as the covariance matrix, which can be used to identify groups (usually pairs) of parameters that compensate each other.
 
 Next, the behavior of the system can be explored by systematically turning of each one of the interactions and studying the fitness of the resulting model:
 
 `estim = FalconKO(estim)`
 
+![](https://github.com/sysbiolux/FALCON/blob/gh-pages/images/12.jpg)
+
+
 The same process can be applied to the nodes. When knocking out a node, two scenarios can be imagined: one in which the parameter values are allowed to be re-estimated to fit the dataset as best as possible:
 
 `estim = FalconKONodes(estim)`
 
+![](https://github.com/sysbiolux/FALCON/blob/gh-pages/images/13.jpg)
+
+
 And one where the optimal parameter values are kept and the behavior of the system is evaluated without allowing the network to re-wire:
 
 `estim = FalconKONodes_fast(estim)`
+
+![](https://github.com/sysbiolux/FALCON/blob/gh-pages/images/14.jpg)
+
 
 The difference of 'efficiency' of the two strategies can be examined by plotting their BIC values against each other:
 
 `X = estim.Results.KnockOutNodes.BIC_values;`
 `Y = estim.Results.KnockOutNodesFast.BIC_values;`
 
-`M1 = min(X,Y); M2 = min(X,Y);`
-
 `figure, plot(X,Y,'.k', 'MarkerSize', 15), hold on`
 
-`plot([M1, M2], [M1, M2], '-k');`
+
+![](https://github.com/sysbiolux/FALCON/blob/gh-pages/images/15.jpg)
+
 
 
 
