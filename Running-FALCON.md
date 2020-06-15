@@ -46,24 +46,45 @@ During this step the network is initialized to random node values, initial condi
   
 `estim = FalconOptimize(estim)`
 
-Four lists of numbers roll down the screen indicating respectively the MSE, the regularization cost, the sum of the last two, and the BIC (Bayesian Information Criterion).
+Four lists of numbers roll down the screen indicating respectively the MSE, the regularization cost, the sum of the last two, and the BIC (Bayesian Information Criterion). Ideally the numbers should decrease continuously and converge to a single value across all rounds. When that is not the case, the optimization might not have converged or rogue nodes (nodes without parent and without pre-set values in the inputs) might be present. When the optimization finishes the list of optimized parameter values is displayed.
+
+## 3. Additional analyses
+
+First, we can re-simulate the network with the optimized parameter values and retrieve the optimized node values, as well as displaying a number of important plots: 
 
 `[estim, StateValues, MSE] = FalconSimul(estim)`
 
+By default, the condensed fitting plot is displayed, as well as the cross-error heatmap, the regression plot, and the display of the node values during network updates until steady-state.
+
+Next, the evolution of fitting cost can be explored to assess the convergence of the gradient-descent algorithm:
+
 `estim = FalconFitEvol(estim)`
 
-`FalconShowNetwork(estim)`
+By default, ten optimizations are performed. The analysis of the plot can reveal that the optimization stopped prematurely.
+
+Next, the uncertainty on parameter estimates can be explored. As the sizes of phosphoproteomic datasets is usually not large enough to allow bootstrapping (all nodes and conditions are important to define the functioning of the system) another strategy was implemented, where data is resampled from their empirical (assumed normal) distribution. By resampling many datasets and optimizing repeatedly the same model on each of them, it is possible to retrieve important information about the constrains of the parameters, i.e. to what extent are datapoints restricting the range of possible values and how does the measurement error, which might be larger on some datapoints that others or in some conditions, influence the uncertainty of the estimates.
 
 `estim = FalconResample(estim)`
 
+Another way to obtain the same information is by systematically optimizing the network on all conditions but keeping one of the parameter fixed. By exploring different values for this parameter it is possible to assess its identifiability, which is the degree to which it must be set with a certain range to allow the system to successfully reproduce the data.
+ 
 `estim = FalconLPSA(estim)`
+
+The function outputs the plots of the minimal value of the objective function for each parameter along a series of fixed values, as well as the covariance matrix, which can be used to identify groups (usually pairs) of parameters that compensate each other.
+
+Next, the behavior of the system can be explored by systematically turning of each one of the interactions and studying the fitness of the resulting model:
 
 `estim = FalconKO(estim)`
 
+The same process can be applied to the nodes. When knocking out a node, two scenarios can be imagined: one in which the parameter values are allowed to be re-estimated to fit the dataset as best as possible:
+
 `estim = FalconKONodes(estim)`
+
+And one where the optimal parameter values are kept and the behavior of the system is evaluated without allowing the network to re-wire:
 
 `estim = FalconKONodes_fast(estim)`
 
+The difference of 'efficiency' of the two strategies can be examined by plotting their BIC values against each other:
 
 `X = estim.Results.KnockOutNodes.BIC_values;
 Y = estim.Results.KnockOutNodesFast.BIC_values;
