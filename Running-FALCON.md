@@ -46,7 +46,7 @@ During this step the network is initialized to random node values, initial condi
   
 `estim = FalconOptimize(estim)`
 
-Four lists of numbers roll down the screen indicating respectively the MSE, the regularization cost, the sum of the last two, and the BIC (Bayesian Information Criterion). 
+Four lists of numbers roll down the screen indicating respectively the MSE, the regularization cost, the sum of the last two, and the BIC (Bayesian Information Criterion).
 
 `[estim, StateValues, MSE] = FalconSimul(estim)`
 
