@@ -87,13 +87,9 @@ And one where the optimal parameter values are kept and the behavior of the syst
 The difference of 'efficiency' of the two strategies can be examined by plotting their BIC values against each other:
 
 `X = estim.Results.KnockOutNodes.BIC_values;`
-
 `Y = estim.Results.KnockOutNodesFast.BIC_values;`
-
 `M1 = min(X,Y); M2 = min(X,Y);`
-
 `figure, plot(X,Y,'.k', 'MarkerSize', 15), hold on`
-
 `plot([M1, M2], [M1, M2], '-k');`
 
 
