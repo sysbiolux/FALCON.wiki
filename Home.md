@@ -32,9 +32,10 @@ In case you encounter any problems while running the FALCON pipeline on earlier 
 ***
 
 # Running the Falcon pipeline
+* [Running Falcon](Running-FALCON)
 * [Input files](Input-files)
 * [Falcon functions](The-FALCON-functions)
-* [Running Falcon](Running-FALCON)
+
 
 ***
 # All variables
