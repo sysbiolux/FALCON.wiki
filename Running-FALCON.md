@@ -46,7 +46,7 @@ During this step the network is initialized to random node values, initial condi
   
 `estim = FalconOptimize(estim)`
 
-Four lists of numbers roll down the screen indicating respectively the MSE, the regularization cost, the sum of the last two, and the BIC (Bayesian Information Criterion). Ideally the numbers should decrease continuously and converge to a single value across all rounds. When that is not the case, the optimization might not have converged or rogue nodes (nodes without parent and without pre-set values in the inputs) might be present. When the optimization finishes the list of optimized parameter values is displayed.
+Four lists of numbers roll down the screen indicating respectively the MSE, the regularization cost, the sum of the last two, and the BIC (Bayesian Information Criterion). Ideally the numbers should decrease continuously and converge to a single value across all rounds. When that is not the case, the optimization might not have converged or rogue nodes (nodes without parent and without pre-set values in the inputs) might be present. When the optimization finishes the list of optimized parameter values is displayed. A log of the optimization process and tables with optimized parameters are saved in a results folder carrying the timestamp of the start of the analysis.
 
 ## 3. Additional analyses
 
@@ -54,7 +54,7 @@ First, we can re-simulate the network with the optimized parameter values and re
 
 `[estim, StateValues, MSE] = FalconSimul(estim)`
 
-By default, the condensed fitting plot is displayed, as well as the cross-error heatmap, the regression plot, and the display of the node values during network updates until steady-state.
+By default, the condensed fitting plot is displayed, as well as the cross-error heatmap, the regression plot, and the display of the node values during network updates until steady-state. All figures are saved in the results folder.
 
 Next, the evolution of fitting cost can be explored to assess the convergence of the gradient-descent algorithm:
 
@@ -62,7 +62,7 @@ Next, the evolution of fitting cost can be explored to assess the convergence of
 
 By default, ten optimizations are performed. The analysis of the plot can reveal that the optimization stopped prematurely.
 
-Next, the uncertainty on parameter estimates can be explored. As the sizes of phosphoproteomic datasets is usually not large enough to allow bootstrapping (all nodes and conditions are important to define the functioning of the system) another strategy was implemented, where data is resampled from their empirical (assumed normal) distribution. By resampling many datasets and optimizing repeatedly the same model on each of them, it is possible to retrieve important information about the constrains of the parameters, i.e. to what extent are datapoints restricting the range of possible values and how does the measurement error, which might be larger on some datapoints that others or in some conditions, influence the uncertainty of the estimates.
+Next, the uncertainty on parameter estimates can be explored. As the sizes of phosphoproteomic datasets is usually not large enough to allow bootstrapping (all nodes and conditions are important to define the functioning of the system) another strategy was implemented, where data is resampled from their empirical (assumed normal) distribution. By resampling many datasets and optimizing repeatedly the same model on each of them, it is possible to retrieve important information about the constrains of the parameters, i.e. to what extent are datapoints restricting the range of possible values and how does the measurement error, which might be larger on some datapoints that others or in some conditions, influence the uncertainty of the estimates. By default 50 synthetic datasets are produced, however tis can be decreased if necessary to an arbitrary integer N with `estim.NDatasets = N`. The resampling is done with:
 
 `estim = FalconResample(estim)`
 
