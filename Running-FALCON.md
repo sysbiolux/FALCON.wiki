@@ -28,8 +28,15 @@ _Data loaded: 9 inputs, 6 outputs and 6 experimental conditions_
 _The model has 19 parameters for 36 datapoints_
 
 This step automatically defines a number of hyperparameters which the users might want to change:
-* the number of rounds for each optimization is set by default to **4**. There is no proof that our objective function is convex for all possible topologies. As our gradient descent algorithm is not stochastic, it is good practice to start several optimizations from different random initial conditions. The more the better, however as this number is usually below the number of cores of CPUs it is a good starting point for estimating the convergence of the optimization.
-* the maximum number of evaluations of the objective function is set by default to **1000 times the number of nodes**
+* the number of rounds for each optimization is set by default to **4**. There is no proof that our objective function is convex for all possible topologies. As our gradient descent algorithm is not stochastic, it is good practice to start several optimizations from different random initial conditions. The more the better, however as this number is usually below the number of cores of CPUs it is a good starting point for estimating the convergence of the optimization. It can be changed to an arbitrary integer N with `estim.optRound = N`.
+
+* the maximum number of evaluations of the objective function is set by default to **1000 times the number of nodes**, but fmincon will usually stop when a minimum is reached earlier. It can be changed to an arbitrary integer N with `estim.MaxFunEvals = N`.
+
+* the distribution of initial conditions is set by default to **'normal'**, meaning that the initial conditions will be drawn from a bounded normal distribution with mean 0.5 and standard deviation 0.167. This has been shown to accelerate optimizations, but can be changed to an uniform distribution with `estim.IC_Dist = 'uniform'` or to a near-zero distribution where parameters are random but smaller than 1E-6 with `estim.IC_Dist = 'scratch'`. A user-defined seed can be set with `estim.Seed = N`.
+
+* the type of optimization is set by default to **'MSE'**, meaning that the estimated targets are the measurements means, without consideration of their error term. This error term is displayed in the fitting plots to estimate the adequacy of the optimization results but not taken into account during optimization. This can be changed to a maximum-likelihood estimation, in which the error for each datapoint is weighted by a term proportional to the inverse of its variance. Datapoints with a a smaller measurement error will tend to be estimated more closely. This can be set with `estim.ObjFunction = 'likelihood'`
+
+* the weights of the different datapoints is set by default to be **uniform**, meaning that all datapoints are equally weighted in the objective function. For exploratory purposes it can be useful to change the weights of some of the datapoints and observe the change in steady-state behavior. This can be changed by providing an array X with the same size as `estim.Output` with `estim.Weights = X`.
 
 `estim = FalconOptimize(estim)`
 
