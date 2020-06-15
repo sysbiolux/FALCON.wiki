@@ -14,11 +14,17 @@ Here we define the optimization problem by providing FALCON with the model topol
 `estim = FalconMakeModel(InputFile, MeasFile);`
 
 _...reading network file..._
+
 _...checking network consistency..._
+
 _...reading datafile..._
+
 _... ... ..._
+
 _Network loaded: 30 nodes and 38 interactions (1 Boolean gates)_
+
 _Data loaded: 9 inputs, 6 outputs and 6 experimental conditions_
+
 _The model has 19 parameters for 36 datapoints_
 
 This step automatically defines a number of hyperparameters which the users might want to change:
