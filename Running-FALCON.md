@@ -54,6 +54,8 @@ First, we can re-simulate the network with the optimized parameter values and re
 
 `[estim, StateValues, MSE] = FalconSimul(estim)`
 
+![](https://github.com/sysbiolux/FALCON/blob/gh-pages/images/1.jpg)
+
 By default, the condensed fitting plot is displayed, as well as the cross-error heatmap, the regression plot, and the display of the node values during network updates until steady-state. All figures are saved in the results folder.
 
 Next, the evolution of fitting cost can be explored to assess the convergence of the gradient-descent algorithm:
