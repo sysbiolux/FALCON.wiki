@@ -55,6 +55,11 @@ First, we can re-simulate the network with the optimized parameter values and re
 `[estim, StateValues, MSE] = FalconSimul(estim)`
 
 ![](https://github.com/sysbiolux/FALCON/blob/gh-pages/images/1.jpg)
+![](https://github.com/sysbiolux/FALCON/blob/gh-pages/images/2.jpg)
+![](https://github.com/sysbiolux/FALCON/blob/gh-pages/images/3.jpg)
+![](https://github.com/sysbiolux/FALCON/blob/gh-pages/images/4.jpg)
+![](https://github.com/sysbiolux/FALCON/blob/gh-pages/images/5.jpg)
+
 
 By default, the condensed fitting plot is displayed, as well as the cross-error heatmap, the regression plot, and the display of the node values during network updates until steady-state. All figures are saved in the results folder.
 
@@ -62,11 +67,18 @@ Next, the evolution of fitting cost can be explored to assess the convergence of
 
 `estim = FalconFitEvol(estim)`
 
+![](https://github.com/sysbiolux/FALCON/blob/gh-pages/images/6.jpg)
+
+
 By default, ten optimizations are performed. The analysis of the plot can reveal that the optimization stopped prematurely.
 
 Next, the uncertainty on parameter estimates can be explored. As the sizes of phosphoproteomic datasets is usually not large enough to allow bootstrapping (all nodes and conditions are important to define the functioning of the system) another strategy was implemented, where data is resampled from their empirical (assumed normal) distribution. By resampling many datasets and optimizing repeatedly the same model on each of them, it is possible to retrieve important information about the constrains of the parameters, i.e. to what extent are datapoints restricting the range of possible values and how does the measurement error, which might be larger on some datapoints that others or in some conditions, influence the uncertainty of the estimates. By default 50 synthetic datasets are produced, however tis can be decreased if necessary to an arbitrary integer N with `estim.NDatasets = N`. The resampling is done with:
 
 `estim = FalconResample(estim)`
+
+![](https://github.com/sysbiolux/FALCON/blob/gh-pages/images/7.jpg)
+![](https://github.com/sysbiolux/FALCON/blob/gh-pages/images/8.jpg)
+
 
 Another way to obtain the same information is by systematically optimizing the network on all conditions but keeping one of the parameter fixed. By exploring different values for this parameter it is possible to assess its identifiability, which is the degree to which it must be set with a certain range to allow the system to successfully reproduce the data.
  
