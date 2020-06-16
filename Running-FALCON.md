@@ -4,7 +4,7 @@ Unfortunately, we do not provide a GUI anymore. The reason is that the complexit
 
 ## 1. Model definition
 
-For this example we will run an analysis of the PDGF dataset included in the examples. This dataset is described in Trairatphisan et al., xxx
+For this example we will run an analysis of the PDGF dataset included in the examples. This dataset is described in [Trairatphisan et al., 2016](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0156223)
 
 `InputFile = 'PDGF_model.xlsx'
 MeasFile = 'PDGF_meas.xlsx'`
