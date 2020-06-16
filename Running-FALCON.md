@@ -46,7 +46,7 @@ During this step the network is initialized to random node values, initial condi
   
 `estim = FalconOptimize(estim)`
 
-Four lists of numbers roll down the screen indicating respectively the MSE, the regularization cost, the sum of the last two, and the BIC (Bayesian Information Criterion). Ideally the numbers should decrease continuously and converge to a single value across all rounds. When that is not the case, the optimization might not have converged or rogue nodes (nodes without parent and without pre-set values in the inputs) might be present. When the optimization finishes the list of optimized parameter values is displayed. A log of the optimization process and tables with optimized parameters are saved in a results folder carrying the timestamp of the start of the analysis.
+Four lists of numbers roll down the screen indicating respectively the MSE, the regularization cost, the sum of the last two, and the BIC (Bayesian Information Criterion). Ideally the numbers should decrease continuously and converge to a single value across all rounds. When that is not the case, the optimization might not have converged or rogue nodes (nodes without parent and without pre-set values in the inputs) might be present. When the optimization finishes the list of optimized parameter values is displayed. A log of the optimization process and tables with optimized parameters are saved in a results folder carrying the timestamp of the start of the analysis. The results of the analyses already completed are stored in the variable `estim.Results`.
 
 ## 3. Additional analyses
 
