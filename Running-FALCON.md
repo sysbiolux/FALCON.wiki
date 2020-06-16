@@ -80,7 +80,7 @@ Next, the uncertainty on parameter estimates can be explored. As the sizes of ph
 ![](https://github.com/sysbiolux/FALCON/blob/gh-pages/images/8.jpg)
 
 
-In this example, parameter km13 has been estimated around 0.4, but during resampling it spans a broad part of the range, therefore the error term of the dataset has a large influence on the uncertainty of our estimate for this node. In contrast, node xx was estimated around the same value 0.4, but appears more constrained by the dataset.
+In this example, parameter _km3_ has been estimated around 0.4, but during resampling it spans a broad part of the range, therefore the error term of the dataset has a large influence on the uncertainty of our estimate for this node. In contrast, node _k13_ was estimated around the same value 0.4, but appears more constrained by the dataset.
 
 Another way to obtain the same information is by systematically optimizing the network on all conditions but keeping one of the parameter fixed. By exploring different values for this parameter it is possible to assess its identifiability, which is the degree to which it must be set with a certain range to allow the system to successfully reproduce the data.
  
