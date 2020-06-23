@@ -88,7 +88,7 @@ This parametrization will screen 21 values of lambda, from 1E-12 to 1E-2 by half
 
 After the optimizations are over, the one thing to look for is the most appropriate balance between goodness-of-fit (Mean Squared Error) and model size (number of non-null parameters). Different metrics can be used, we usually prefer the BIC, however AIC often leads to the same conclusion about model topology. We consider 0.01 as the threshold for a parameter to be different from zero. 
 
-![](https://github.com/sysbiolux/FALCON/blob/gh-pages/images/untitled.tif)
+![](https://github.com/sysbiolux/FALCON/blob/gh-pages/images/untitled.jpg)
 
 In these graphs, we can observe that the parameter values (top-left) change when regularization is applied. The same parameter across the four contexts has different values at first, and start to converge to the same value when regularization is applied however the MSE does not increase much, indicating these differences were due to noise in the measurements. Accordingly, the number of free parameters in the model starts to decrease. At a later point, the cost incurred by the residuals and the regularization function balance out and we reach the model that is probably optimal, when the BIC is minimal (around log(lambda) = -6). The topology of the model at this point (which parameters are actually different and which ones can be reduced to a single degree of liberty) is supposedly the best adapted to the dataset. When regularization is increased further, the MSE continues to increase and the number of parameters continues to decrease, however this model parametrization is probably underfitting the dataset and erasing the actual differences between the cell lines. 
 
