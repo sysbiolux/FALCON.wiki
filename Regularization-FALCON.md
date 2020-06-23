@@ -51,17 +51,11 @@ For example, if we have the conceptual network A -> B -> C, an experimental setu
 This network can the be contextualized on the dataset [C1, C2. C3], and the values of the context-specific edges will only depend on the datapoints of that particular context. This is the same as performing three independent optimizations. However, if we have prior knowledge that the edges between the context should have a certain structure (for example, they should be similar) then we can add a function of the context-specific parameters (k1, k2, k3) to the objective function. This setting-up is done with the `FalconMakeGlobalModel()` function. The following run-through of the script explains the main steps, taking as example a toy-model designed to represent a simple signaling pathway over four contexts. The four cell lines form two groups, which is the information we are going to retrieve from the modeling. First, we define the network filename, the list of topologically locked interactions (empty in our case), an array containing the measurement filenames, and an array of strings used for naming the contexts. We recommend the following code when the files are named logically:
 
 `InputFile = 'ToyDiff.xlsx';`
-
 `GlobalEdgesList = 'ToyDiff_fixed.xlsx';`
-
 `ContextsList = {'CL1a','CL2a','CL3a','CL4a'};`
-
 `MeasFileList = {};`
-
 `for f = 1:length(ContextsList)`
-
 `    MeasFileList = [MeasFileList, ['ToyDiff_meas_', char(ContextsList(f)), '.xlsx']];`
-
 `end`
 
 
@@ -74,11 +68,31 @@ Data loaded: 5 inputs, 16 outputs and 16 experimental conditions
 The model has 32 parameters for 256 datapoints
 There are 4 different contexts_
 
+Then, in this experiment, we add 5% Gaussian noise to the measurements:
 
- 
-    - The variable *estim.Reg* should contain a string and defines the type of regularization applied. 
-    - The variable *estim.RegMatrix* should contain for global models (when there are several contexts) a N-by-P matrix with parameter ID number for N edges and P contexts. For example, a 5-edge network across 3 contexts would basically have the following matrix: [1 2 3; 4 5 6; 7 8 9; 10 11 12; 13 14 15]. It is automatically generated but can be customized before optimization, for example to exclude some edges from regularization or group parameters even further. In the above example we could want to have [1 2 3 4 5 6; 7 8 9 10 11 12] and not care about the last edge.
-    - the variable *estim.Lambda* should contain a vector with the values of the lambda parameter, or strength of regularization. We recommend screening large ranges at first and increase sampling as much as computationally possible, for example choose values between 2^-20 to 1, with half-log increments (40 simulations).
-    - For mixed regularizations, we need two or three vectors of lambda values (depending on the case), as we will perform a grid search in two or three dimensions.
-    
-After the optimizations are over, the one thing to look for is the most appropriate balance between goodness-of-fit (Mean Squared Error) and model size (number of non-null parameters). Different metrics can be used, we usually prefer the BIC, however AIC often leads to the same conclusion about model topology. We consider 0.01 as the threshold for a parameter to be different from zero.
+`estim = FalconPreProcess(estim, 'noise', 5);`
+
+The network can be optimizaed and resimulated as previously:
+
+`estim = FalconOptimize(estim);`
+`[estim, StateValues, MSE] = FalconSimul(estim);`
+
+Without noise, the MSE should be about 5E-9, and with noise, about 2E-3
+FALCON can use a number of different optimization schemes, detailed above. The type of regularization needs to be chosen with `estim.Reg = S` where S is one of the strings mentioned above. The relative weight of the regularization term in the objective function is defined by the parameter lambda. Here, performing one optimization does not have sense, as we are interested in the behavior of the objective function of a range of regularization values. We therefore define a vector of regularization values and loop over them. We apply exponentially increasing regularization strength with: 
+
+`estim.Reg = 'LCluster';`
+`PowerLambda1 = -12:0.5:-2;`
+`ListLambda1 = [0,2.^PowerLambda1];`
+
+This parametrization will screen 21 values of lambda, from 1E-12 to 1E-2 by half-log steps, in addition to the unregularizized model. The scheme is the _LCluster_ regularization, which applies a penalty proportional to the uniformity of the parameter values in the parameter space for each interaction in the network. It needs one more information, that is which edges is supposed to cluster together. This is done with the `estim.RegMatrix.Cluster = M` where M is a N-by-P matrix with parameter ID number for N edges and P contexts. For example, a 5-edge network across 3 contexts would basically have the following matrix: [1 2 3; 4 5 6; 7 8 9; 10 11 12; 13 14 15]. It is automatically generated but can be customized before optimization, for example to exclude some edges from regularization or group parameters even further. In the above example we could want to have [1 2 3 4 5 6; 7 8 9 10 11 12] and not care about the last edge. For mixed regularizations, we need two or three vectors of lambda values (depending on the case), as we will perform a grid search in two or three dimensions. Optimization is performed with the familiar command `estim = FalconOptimize(estim);`.
+
+After the optimizations are over, the one thing to look for is the most appropriate balance between goodness-of-fit (Mean Squared Error) and model size (number of non-null parameters). Different metrics can be used, we usually prefer the BIC, however AIC often leads to the same conclusion about model topology. We consider 0.01 as the threshold for a parameter to be different from zero. 
+
+![](https://github.com/sysbiolux/FALCON/blob/gh-pages/images/untitled.tif)
+
+In these graphs, we can observe that the parameter values (top-left) change when regularization is applied. The same parameter across the four contexts has different values at first, and start to converge to the same value when regularization is applied however the MSE does not increase much, indicating these differences were due to noise in the measurements. Accordingly, the number of free parameters in the model starts to decrease. At a later point, the cost incurred by the residuals and the regularization function balance out and we reach the model that is probably optimal, when the BIC is minimal (around log(lambda) = -6). The topology of the model at this point (which parameters are actually different and which ones can be reduced to a single degree of liberty) is supposedly the best adapted to the dataset. When regularization is increased further, the MSE continues to increase and the number of parameters continues to decrease, however this model parametrization is probably underfitting the dataset and erasing the actual differences between the cell lines. 
+
+
+
+
+
