@@ -63,10 +63,13 @@ The network is then constructed in a similar way as with a standard optimization
 
 `estim = FalconMakeGlobalModel(InputFile, GlobalEdgesList, MeasFileList, ContextsList);`
 
-_Network loaded: 57 nodes and 96 interactions (24 Boolean gates)
-Data loaded: 5 inputs, 16 outputs and 16 experimental conditions
-The model has 32 parameters for 256 datapoints
-There are 4 different contexts_
+_Network loaded: 57 nodes and 96 interactions (24 Boolean gates)_
+
+_Data loaded: 5 inputs, 16 outputs and 16 experimental conditions_
+
+_The model has 32 parameters for 256 datapoints_
+
+_There are 4 different contexts_
 
 Then, in this experiment, we add 5% Gaussian noise to the measurements:
 
@@ -90,9 +93,24 @@ After the optimizations are over, the one thing to look for is the most appropri
 
 ![](https://github.com/sysbiolux/FALCON/blob/gh-pages/images/untitled.jpg)
 
-In these graphs, we can observe that the parameter values (top-left) change when regularization is applied. The same parameter across the four contexts has different values at first, and start to converge to the same value when regularization is applied however the MSE does not increase much, indicating these differences were due to noise in the measurements. Accordingly, the number of free parameters in the model starts to decrease. At a later point, the cost incurred by the residuals and the regularization function balance out and we reach the model that is probably optimal, when the BIC is minimal (around log(lambda) = -6). The topology of the model at this point (which parameters are actually different and which ones can be reduced to a single degree of liberty) is supposedly the best adapted to the dataset. When regularization is increased further, the MSE continues to increase and the number of parameters continues to decrease, however this model parametrization is probably underfitting the dataset and erasing the actual differences between the cell lines. 
+The top-left plot displays the differences in parametrization compared to the non-regularized model. The top-right plot displays the values of the parameters. The X-axis represents the regularization strength. In these graphs, we can observe that the parameter values change when regularization is applied. The same parameter across the four contexts has different values at first, and start to converge to the same value when regularization is applied however the MSE does not increase much, indicating these differences were due to noise in the measurements. Accordingly, the number of free parameters in the model starts to decrease. At a later point, the cost incurred by the residuals and the regularization function balance out and we reach the model that is probably optimal, when the BIC is minimal (around log(lambda) = -6). The topology of the model at this point (which parameters are actually different and which ones can be reduced to a single degree of liberty) is supposedly the best adapted to the dataset. When regularization is increased further, the MSE continues to increase and the number of parameters continues to decrease, however this model parametrization probably results in a simplistic model, underfitting the dataset and erasing the actual differences between the cell lines.
 
+Regularization can also be applied in two dimensions, each materializing a set of assumptions about the underlying phenomenon being modeled. For example, one assumption could be that some of the edges in the network are not active overall, if these interactions were inferred from a generic protein-protein interaction network, but not active in this cell type. Another one would be that the cell lines differ in only a small subset of the regulatory network, with most edges being equally parametrized across all cell lines of forming a limited number of clusters.
 
+`estim.Reg = 'PruneCluster';`
 
+`PowerLambda1 = -16:1:-6;`
+
+`PowerLambda2 = -12:1:-2;`
+
+`ListLambda1 = [0,2.^PowerLambda1];`
+
+`ListLambda2 = [0,2.^PowerLambda2];`
+
+The optimization is then performed as usual, with `estim.Lambda = [L1, L2]` where L1 and L2 are the values of the regularization strength for the L1/2 and the LCluster regularization scheme, respectively.
+
+![](https://github.com/sysbiolux/FALCON/blob/gh-pages/images/untitled2.jpg)
+
+This analysis generates a matrix of BIC values which can be represented as a heatmap or a surface. The minimum BIC defines the model with probably the best trade-off between model accuracy and model sparsity, accounting for two sources of sparsity: the removal of unnecessary parameters for all contexts and context-specific reduction in the parameter space.
 
 
