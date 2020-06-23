@@ -1,5 +1,15 @@
 ###  [Home](Home)
 
+*** 
+
+### Running the Falcon pipeline
+
+* [Running Falcon](Running-FALCON)
+* [Regularization](Regularization-FALCON)
+* [Input files](Input-files)
+* [Falcon functions](The-FALCON-functions)  
+* [Data preprocessing](preprocessing-FALCON)
+
 ***
 
 #### Example Applications
@@ -9,16 +19,6 @@
 * [Apoptosis](Apoptosis)
 
 ***
-
-### Running the Falcon pipeline
-
-* [Running Falcon](Running-FALCON)
-* [Input files](Input-files)
-* [Falcon functions](The-FALCON-functions)  
-* [Regularization](Regularization-FALCON)
-* [Data preprocessing](preprocessing-FALCON)
-
-*** 
 
 ### Troubleshooting
 
