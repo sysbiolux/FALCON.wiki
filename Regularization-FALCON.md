@@ -43,16 +43,21 @@ Combines L1/2 with LCluster. Not well tested.
 
 See the driver script **Driver_Regularization.m**. In order to conduct a regularized optimization on a certain network model over a series of contexts, it is necessary to perform the optimization on all context-specific models simultaneously, as the regularization function is computed from the homologous parameters between the contexts. In other words, we are going to create a super-model with identical input nodes, but parallel signal processing in topologically identical but parametrically free networks and fit each system on its own output nodes.
 
-For example, if we have the conceptual network A -> B -> C, an experimental setup with presence or absence of A, and measurements of C over 3 cell lines, we can construct the following network:  A -> B1 -> C1, A -> B2 -> C2, A -> B3 -> C3. This network can the be contextualized on the dataset [C1, C2. C3], and the values of the context-specific edges will only depend on the datapoints of that particular context. This is the same as performing three independent optimizations. However, if we have prior knowledge that the edges between the context should have a certain structure (for example, they should be similar) then we can add a function of the context-specific parameters (k1, k2, k3) to the objective function. This setting-up is done with the `FalconMakeGlobalModel()` function. The following run-through of the script explains the main steps, taking as example a toy-model designed to represent a simple signaling pathway over four contexts. The four cell lines form two groups, which is the information we are going to retrieve from the modeling. First, we define the network filename, the list of topologically locked interactions (empty in our case), an array containing the measurement filenames, and an array of strings used for naming the contexts. We recomment the following code when the files are named logically:
+For example, if we have the conceptual network A -> B -> C, an experimental setup with presence or absence of A, and measurements of C over 3 cell lines, we can construct the following network:  
+* A -> B1 -> C1
+* A -> B2 -> C2
+* A -> B3 -> C3. 
 
-`InputFile = 'ToyDiff.xlsx';
-GlobalEdgesList = 'ToyDiff_fixed.xlsx';
-ContextsList = {'CL1a','CL2a','CL3a','CL4a'};
-MeasFileList = {};
-for f = 1:length(ContextsList)
-    MeasFileList = [MeasFileList, ['ToyDiff_meas_', char(ContextsList(f)), '.xlsx']];
-end
-`
+This network can the be contextualized on the dataset [C1, C2. C3], and the values of the context-specific edges will only depend on the datapoints of that particular context. This is the same as performing three independent optimizations. However, if we have prior knowledge that the edges between the context should have a certain structure (for example, they should be similar) then we can add a function of the context-specific parameters (k1, k2, k3) to the objective function. This setting-up is done with the `FalconMakeGlobalModel()` function. The following run-through of the script explains the main steps, taking as example a toy-model designed to represent a simple signaling pathway over four contexts. The four cell lines form two groups, which is the information we are going to retrieve from the modeling. First, we define the network filename, the list of topologically locked interactions (empty in our case), an array containing the measurement filenames, and an array of strings used for naming the contexts. We recommend the following code when the files are named logically:
+
+`InputFile = 'ToyDiff.xlsx';`
+`GlobalEdgesList = 'ToyDiff_fixed.xlsx';`
+`ContextsList = {'CL1a','CL2a','CL3a','CL4a'};`
+`MeasFileList = {};`
+`for f = 1:length(ContextsList)`
+`    MeasFileList = [MeasFileList, ['ToyDiff_meas_', char(ContextsList(f)), '.xlsx']];`
+`end`
+
 
 The network is then constructed in a similar way as with a standard optimization, including the default values of the optimization parameters.
 
