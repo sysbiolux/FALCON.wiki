@@ -33,15 +33,12 @@ In case you encounter any problems while running the FALCON pipeline on earlier 
 
 # Running the Falcon pipeline
 * [Running Falcon](Running-FALCON)
+* [Regularization](Regularization-FALCON)
 * [Input files](Input-files)
 * [Falcon functions](The-FALCON-functions)
 
-
 ***
-# All variables
-[All variables explained](https://github.com/sysbiolux/FALCON/wiki/Variables)
 
-***
 
 # Troubleshooting
 The FALCON pipeline was rigorously tested before its release into the modelling community. Nevertheless, users might still encounter a few issues in the FALCON pipeline and we provide some potential solutions in this section.
@@ -63,4 +60,5 @@ The FALCON pipeline was rigorously tested before its release into the modelling 
 [Link](http://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0156223  )
 * Trairatphisan,P. et al. (2014) optPBN: an optimisation toolbox for probabilistic Boolean networks. PLoS One, 9, e98001.
 [Link]( http://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0098001)
+* Del Mistro & Lucarelli et al. (2018) Systemic network analysis identifies XIAP and IκBα as potential drug targets in TRAIL resistant BRAF mutated melanoma. NPJ Systems Biology and Applications [Link](https://www.nature.com/articles/s41540-018-0075-y)
  
